@@ -44,7 +44,7 @@ export default function Home() {
             <h1 className="font-serif text-2xl font-bold tracking-tight">Katalog Toko</h1>
           </div>
           <div className="hidden sm:block text-sm font-medium text-muted-foreground">
-            Neighborhood Marketplace
+            Beyblade X Lampung Marketplace
           </div>
         </div>
       </div>
