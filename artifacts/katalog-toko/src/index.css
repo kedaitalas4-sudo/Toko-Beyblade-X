@@ -232,7 +232,9 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary;
+    @apply font-sans antialiased text-foreground selection:bg-primary/20 selection:text-primary;
+    background: linear-gradient(135deg, #110022 0%, #3d0818 22%, #200010 42%, #06103a 65%, #0b1848 85%, #110022 100%);
+    min-height: 100vh;
   }
   
   h1, h2, h3, h4, h5, h6 {
