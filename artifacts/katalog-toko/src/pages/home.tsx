@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useListProducts, useGetProductsSummary, getListProductsQueryKey, getGetProductsSummaryQueryKey, type Product } from "@workspace/api-client-react";
-import { Search, SlidersHorizontal, Filter, PackageOpen } from "lucide-react";
+import { Search } from "lucide-react";
+import logoImg from "@assets/beyblader_lpg_logo_1775634907983.png";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -39,9 +40,9 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <div className="bg-card border-b border-border sticky top-0 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-primary">
-            <PackageOpen className="w-7 h-7" />
-            <h1 className="font-serif text-2xl font-bold tracking-tight">Katalog Toko</h1>
+          <div className="flex items-center gap-3">
+            <img src={logoImg} alt="Beyblade X Lampung Logo" className="w-11 h-11 rounded-full object-cover" />
+            <h1 className="font-serif text-2xl font-bold tracking-tight text-primary">Katalog Toko</h1>
           </div>
           <div className="hidden sm:block text-sm font-medium text-muted-foreground">
             Beyblade X Lampung Marketplace
