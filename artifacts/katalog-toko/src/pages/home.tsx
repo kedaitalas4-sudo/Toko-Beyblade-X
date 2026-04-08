@@ -70,18 +70,18 @@ export default function Home() {
             />
           </div>
           
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <div className="bg-muted/50 p-1 rounded-lg flex gap-1 w-full sm:w-auto">
-              {["Semua", "Baru", "Bekas"].map((k) => (
+          <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto">
+            <div className="bg-muted/50 p-1 rounded-lg flex gap-1 min-w-max">
+              {["Semua", "New Sealed", "New Unsealed", "Light Used", "Hard Used"].map((k) => (
                 <button
                   key={k}
                   onClick={() => setKondisi(k)}
-                  className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all flex-1 sm:flex-none
+                  className={`px-3 py-1.5 text-sm font-medium rounded-md transition-all whitespace-nowrap
                     ${kondisi === k 
                       ? "bg-background text-foreground shadow-sm ring-1 ring-border/50" 
                       : "text-muted-foreground hover:text-foreground hover:bg-background/50"
                     }`}
-                  data-testid={`filter-${k.toLowerCase()}`}
+                  data-testid={`filter-${k.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {k}
                 </button>
