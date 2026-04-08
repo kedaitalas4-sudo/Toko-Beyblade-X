@@ -14,11 +14,15 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
 
   return (
     <Card 
-      onClick={() => onClick(product)}
-      className="group relative cursor-pointer overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-primary/30 border border-border/50 bg-card flex flex-col h-full"
+      onClick={() => !isOutOfStock && onClick(product)}
+      className={`group relative overflow-hidden transition-all duration-300 border border-border/50 bg-card flex flex-col h-full
+        ${isOutOfStock 
+          ? "cursor-not-allowed opacity-50" 
+          : "cursor-pointer hover:shadow-lg hover:-translate-y-1 hover:border-primary/30"
+        }`}
       data-testid={`card-product-${product.id}`}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className={`absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-500 pointer-events-none ${!isOutOfStock && "group-hover:opacity-100"}`} />
       
       <CardContent className="p-5 flex flex-col h-full gap-4 relative z-10">
         <div className="flex justify-between items-start gap-3">
@@ -32,7 +36,7 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
           {isOutOfStock ? (
             <Badge variant="destructive" className="flex items-center gap-1 bg-destructive/10 text-destructive border-destructive/20 shadow-none px-2 py-0.5">
               <XCircle className="w-3 h-3" />
-              <span className="text-xs font-semibold">Habis</span>
+              <span className="text-xs font-semibold">Stok Habis</span>
             </Badge>
           ) : (
             <Badge variant="secondary" className="flex items-center gap-1 bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20 shadow-none px-2 py-0.5">
