@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Package, X, Tag, Info, Box } from "lucide-react";
+import { Package, X, Tag, Info, Box, MessageCircle } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 import type { Product } from "@workspace/api-client-react";
 
@@ -96,6 +96,23 @@ export function ProductDetailSheet({ product, open, onOpenChange }: ProductDetai
                 <span className="font-medium text-foreground">{product.stok} unit</span>
               </div>
             </div>
+          </div>
+          <div className="rounded-xl border border-green-500/30 bg-green-500/5 p-5 space-y-4">
+            <p className="text-sm text-muted-foreground leading-relaxed text-center">
+              Untuk Informasi Lebih Lanjut, Seperti Menanyakan Ketersediaan Barang dan Kondisi Barang Bisa Klik Tombol di Bawah ini
+            </p>
+            <a
+              href={`https://wa.me/6289670282733?text=Halo%20kak%2C%20saya%20ingin%20menanyakan%20info%20lebih%20lanjut%20mengenai%20barang%20berikut%3A%0A%0ANama%20%3A%20${encodeURIComponent(product.nama)}%0AKode%20%3A%20${encodeURIComponent(product.kode)}%0AKondisi%20%3A%20${encodeURIComponent(product.kondisi)}%0AHarga%20%3A%20${encodeURIComponent(formatCurrency(product.harga))}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block"
+              data-testid="button-whatsapp"
+            >
+              <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold gap-2 h-11">
+                <MessageCircle className="w-5 h-5" />
+                Hubungi via WhatsApp
+              </Button>
+            </a>
           </div>
         </div>
       </SheetContent>
