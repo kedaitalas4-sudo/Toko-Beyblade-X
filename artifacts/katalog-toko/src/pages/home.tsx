@@ -52,7 +52,7 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h2 className="text-3xl font-serif font-bold text-foreground mb-2">Jelajahi Koleksi Kami</h2>
-          <p className="text-muted-foreground">Temukan barang berkualitas dengan harga terbaik dari toko kami.</p>
+          <p className="text-muted-foreground">Legenda tidak dilahirkan… mereka ditempa di arena!<br /><br />Dengan Beyblade X, rasakan sensasi pertarungan sesungguhnya!<br />Spin cepat, serangan brutal, dan strategi tanpa batas!<br /><br />Bersiaplah untuk menguasai arena dan ukir namamu sebagai juara!<br />LET IT RIP!!!</p>
         </div>
 
         <SummaryStats summary={summaryData} isLoading={isLoadingSummary} />
