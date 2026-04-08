@@ -8,3 +8,42 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Product {
+  id: string;
+  /** Nama barang */
+  nama: string;
+  /** Harga barang dalam rupiah */
+  harga: number;
+  /** Kondisi barang (Baru/Bekas/dll) */
+  kondisi: string;
+  /** Deskripsi barang */
+  deskripsi: string;
+  /** Jumlah stok tersedia */
+  stok: number;
+}
+
+export interface ProductList {
+  products: Product[];
+  total: number;
+}
+
+export type ProductSummaryKondisiBreakdown = { [key: string]: number };
+
+export interface ProductSummary {
+  totalProducts: number;
+  totalStock: number;
+  kondisiBreakdown: ProductSummaryKondisiBreakdown;
+  averagePrice: number;
+}
+
+export type ListProductsParams = {
+  /**
+   * Search term to filter products by name
+   */
+  search?: string;
+  /**
+   * Filter by kondisi barang (Baru/Bekas)
+   */
+  kondisi?: string;
+};

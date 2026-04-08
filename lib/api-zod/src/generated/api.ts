@@ -14,3 +14,43 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns all products from the Google Sheets catalog
+ * @summary List all products
+ */
+export const ListProductsQueryParams = zod.object({
+  search: zod.coerce
+    .string()
+    .optional()
+    .describe("Search term to filter products by name"),
+  kondisi: zod.coerce
+    .string()
+    .optional()
+    .describe("Filter by kondisi barang (Baru\/Bekas)"),
+});
+
+export const ListProductsResponse = zod.object({
+  products: zod.array(
+    zod.object({
+      id: zod.string(),
+      nama: zod.string().describe("Nama barang"),
+      harga: zod.number().describe("Harga barang dalam rupiah"),
+      kondisi: zod.string().describe("Kondisi barang (Baru\/Bekas\/dll)"),
+      deskripsi: zod.string().describe("Deskripsi barang"),
+      stok: zod.number().describe("Jumlah stok tersedia"),
+    }),
+  ),
+  total: zod.number(),
+});
+
+/**
+ * Returns summary stats like total products, total stock, condition breakdown
+ * @summary Get catalog summary statistics
+ */
+export const GetProductsSummaryResponse = zod.object({
+  totalProducts: zod.number(),
+  totalStock: zod.number(),
+  kondisiBreakdown: zod.record(zod.string(), zod.number()),
+  averagePrice: zod.number(),
+});

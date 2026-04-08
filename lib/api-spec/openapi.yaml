@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: products
+    description: Product catalog operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,45 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List all products
+      description: Returns all products from the Google Sheets catalog
+      parameters:
+        - name: search
+          in: query
+          description: Search term to filter products by name
+          required: false
+          schema:
+            type: string
+        - name: kondisi
+          in: query
+          description: Filter by kondisi barang (Baru/Bekas)
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductList"
+  /products/summary:
+    get:
+      operationId: getProductsSummary
+      tags: [products]
+      summary: Get catalog summary statistics
+      description: Returns summary stats like total products, total stock, condition breakdown
+      responses:
+        "200":
+          description: Summary statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductSummary"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +74,60 @@ components:
           type: string
       required:
         - status
-
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+        nama:
+          type: string
+          description: Nama barang
+        harga:
+          type: number
+          description: Harga barang dalam rupiah
+        kondisi:
+          type: string
+          description: Kondisi barang (Baru/Bekas/dll)
+        deskripsi:
+          type: string
+          description: Deskripsi barang
+        stok:
+          type: integer
+          description: Jumlah stok tersedia
+      required:
+        - id
+        - nama
+        - harga
+        - kondisi
+        - deskripsi
+        - stok
+    ProductList:
+      type: object
+      properties:
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        total:
+          type: integer
+      required:
+        - products
+        - total
+    ProductSummary:
+      type: object
+      properties:
+        totalProducts:
+          type: integer
+        totalStock:
+          type: integer
+        kondisiBreakdown:
+          type: object
+          additionalProperties:
+            type: integer
+        averagePrice:
+          type: number
+      required:
+        - totalProducts
+        - totalStock
+        - kondisiBreakdown
+        - averagePrice
