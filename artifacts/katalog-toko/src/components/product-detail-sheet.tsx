@@ -84,6 +84,10 @@ export function ProductDetailSheet({ product, open, onOpenChange }: ProductDetai
             </h3>
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div>
+                <span className="text-muted-foreground block mb-1">Kode Barang</span>
+                <span className="font-mono font-medium text-foreground">#{product.kode}</span>
+              </div>
+              <div>
                 <span className="text-muted-foreground block mb-1">Kondisi</span>
                 <span className="font-medium text-foreground">{product.kondisi}</span>
               </div>

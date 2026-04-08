@@ -47,6 +47,9 @@ export function ProductCard({ product, onClick }: ProductCardProps) {
         </div>
 
         <div className="space-y-1.5 flex-1">
+          <p className="text-xs font-mono text-muted-foreground tracking-wider">
+            #{product.kode}
+          </p>
           <h3 className="font-serif text-xl leading-tight text-foreground group-hover:text-primary transition-colors line-clamp-2">
             {product.nama}
           </h3>

@@ -8,6 +8,8 @@
 
 export interface Product {
   id: string;
+  /** Kode barang / kode part */
+  kode: string;
   /** Nama barang */
   nama: string;
   /** Harga barang dalam rupiah */

@@ -34,6 +34,7 @@ export const ListProductsResponse = zod.object({
   products: zod.array(
     zod.object({
       id: zod.string(),
+      kode: zod.string().describe("Kode barang \/ kode part"),
       nama: zod.string().describe("Nama barang"),
       harga: zod.number().describe("Harga barang dalam rupiah"),
       kondisi: zod.string().describe("Kondisi barang (Baru\/Bekas\/dll)"),

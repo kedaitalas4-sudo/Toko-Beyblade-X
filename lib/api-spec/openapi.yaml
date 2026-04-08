@@ -79,6 +79,9 @@ components:
       properties:
         id:
           type: string
+        kode:
+          type: string
+          description: Kode barang / kode part
         nama:
           type: string
           description: Nama barang
@@ -96,6 +99,7 @@ components:
           description: Jumlah stok tersedia
       required:
         - id
+        - kode
         - nama
         - harga
         - kondisi

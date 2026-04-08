@@ -13,6 +13,7 @@ const CSV_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export
 
 interface RawProduct {
   id: string;
+  kode: string;
   nama: string;
   harga: number;
   kondisi: string;
@@ -38,11 +39,13 @@ function parseCSV(csvText: string): RawProduct[] {
     const kondisiRaw = (cols[2] ?? "").trim();
     const deskripsiRaw = (cols[3] ?? "").trim();
     const stokRaw = (cols[4] ?? "").trim().replace(/[^0-9]/g, "");
+    const kodeRaw = (cols[5] ?? "").trim();
 
     if (!namaRaw) continue;
 
     products.push({
       id: String(i),
+      kode: kodeRaw || "-",
       nama: namaRaw,
       harga: parseFloat(hargaRaw) || 0,
       kondisi: kondisiRaw || "Tidak Diketahui",
